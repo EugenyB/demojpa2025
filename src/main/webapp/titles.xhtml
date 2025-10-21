@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:f="jakarta.faces.core"
+      xmlns:h="jakarta.faces.html">
+<f:view>
+    <h:head>
+        <title>Job Titles</title>
+    </h:head>
+    <h:body>
+        <h:form>
+            <h:outputLabel for="title" value="New Job Title"/>
+            <h:inputText value="#{jobTitleBean.jobTitle.title}" id="title"/>
+            <h:commandButton value="Add" action="#{jobTitleBean.add()}"/>
+        </h:form>
+        <h:dataTable value="#{jobTitleBean.jobTitles}" var="jt">
+            <h:column>
+                <f:facet name="header">#</f:facet>
+                <h:outputText value="#{jt.id}"/>
+            </h:column>
+            <h:column>
+                <f:facet name="header">Name</f:facet>
+                <h:outputText value="#{jt.title}"/>
+            </h:column>
+        </h:dataTable>
+    </h:body>
+</f:view>
+</html>
